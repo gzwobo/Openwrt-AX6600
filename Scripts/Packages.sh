@@ -77,7 +77,7 @@ fi
 UPDATE_PACKAGE "mosdns" "sbwml/luci-app-mosdns" "v5" "" "v2dat"
 UPDATE_PACKAGE "bandix" "timsaya/luci-app-bandix" "main" "pkg"
 UPDATE_PACKAGE "open-app-filter" "destan19/OpenAppFilter" "master" "" "luci-app-appfilter oaf"
-UPDATE_PACKAGE "mini-diskmanager" "4IceG/luci-app-mini-diskmanager" "master" "pkg"
+UPDATE_PACKAGE "mini-diskmanager" "4IceG/luci-app-mini-diskmanager" "main" "pkg"
 UPDATE_PACKAGE "netspeedtest" "sirpdboy/netspeedtest" "main" "" "homebox speedtest"
 
 #UPDATE_PACKAGE "luci-app-tailscale" "asvow/luci-app-tailscale" "main"
