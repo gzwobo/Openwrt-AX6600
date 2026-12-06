@@ -92,3 +92,23 @@ CONFIG_PACKAGE_kmod-usb-printer=y
 # p910nd 打印服务器及其管理界面
 CONFIG_PACKAGE_p910nd=y
 CONFIG_PACKAGE_luci-app-p910nd=y
+
+# ===================================================================
+# 自用定制补充：PLUS 版沿用社区主流插件组合
+# 现机使用 PassWall 一代 + OpenClash；社区 PLUS 默认 PassWall2 + OpenClash。
+# 两者机制相同，运行时二选一即可，配置可按 docs/插件对照表.md 迁移。
+# ===================================================================
+CONFIG_PACKAGE_luci-theme-argon=y
+CONFIG_PACKAGE_luci-theme-bootstrap=n
+CONFIG_PACKAGE_luci-app-passwall2=y
+CONFIG_PACKAGE_luci-app-passwall2_Basic_Core_All=y
+CONFIG_PACKAGE_luci-app-openclash=y
+CONFIG_PACKAGE_luci-app-adguardhome=y
+CONFIG_PACKAGE_adguardhome=y
+CONFIG_PACKAGE_luci-app-ddns=y
+CONFIG_PACKAGE_ddns-scripts-services=y
+CONFIG_PACKAGE_luci-app-upnp=y
+CONFIG_PACKAGE_luci-app-ttyd=y
+CONFIG_PACKAGE_luci-app-dockerman=y
+CONFIG_PACKAGE_luci-app-partexp=y
+CONFIG_PACKAGE_luci-app-wolultra=y

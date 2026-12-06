@@ -472,3 +472,16 @@ if [ -f "$CONF_FILE" ]; then
 		fi
 	fi
 fi
+
+# ===================================================================
+# 自用定制：把无线优化的 uci-defaults 注入源码
+# 本脚本在 $GITHUB_WORKSPACE/wrt/ 目录下执行
+# ===================================================================
+if [ -n "$GITHUB_WORKSPACE" ] && [ -d "$GITHUB_WORKSPACE/files/etc/uci-defaults" ]; then
+	mkdir -p ./package/base-files/files/etc/uci-defaults
+	cp -f "$GITHUB_WORKSPACE/files/etc/uci-defaults/"* ./package/base-files/files/etc/uci-defaults/ 2>/dev/null || true
+	if [ -f ./package/base-files/files/etc/uci-defaults/99-athena-wifi ]; then
+		chmod 755 ./package/base-files/files/etc/uci-defaults/99-athena-wifi
+		echo "Athena custom uci-defaults injected."
+	fi
+fi

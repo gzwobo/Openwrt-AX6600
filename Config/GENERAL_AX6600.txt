@@ -166,3 +166,81 @@ CONFIG_PACKAGE_luci-app-wireless-regdb=y
 #老优化，副作用大
 CONFIG_PACKAGE_skb_recycler=n
 
+# ===================================================================
+# 自用定制：对齐 192.168.3.254 (jdcloud,re-cs-02) 的插件基线
+# 基线来源：/usr/libexec/package-manager-call list-installed（480 包）
+# 说明：以下为官方 feeds / 社区 Packages.sh 可获得的插件；
+#       iStore/HWRT 专有应用在 docs/插件对照表.md 中单独说明。
+# ===================================================================
+# 主题与语言（与现机一致）
+CONFIG_PACKAGE_luci-theme-argon=y
+CONFIG_LUCI_LANG_zh_Hans=y
+CONFIG_PACKAGE_luci-i18n-base-zh-cn=y
+
+# 现机已装的网络/管理组件
+CONFIG_PACKAGE_luci-app-upnp=y
+CONFIG_PACKAGE_miniupnpd-iptables=y
+CONFIG_PACKAGE_luci-app-ttyd=y
+CONFIG_PACKAGE_ttyd=y
+CONFIG_PACKAGE_luci-app-firewall=y
+CONFIG_PACKAGE_luci-app-package-manager=y
+CONFIG_PACKAGE_luci-app-emmc-health=y
+CONFIG_PACKAGE_luci-app-mini-diskmanager=y
+CONFIG_PACKAGE_luci-app-oaf=y
+CONFIG_PACKAGE_appfilter=y
+CONFIG_PACKAGE_luci-app-bandix=y
+CONFIG_PACKAGE_bandix=y
+CONFIG_PACKAGE_luci-app-athena-led=y
+CONFIG_PACKAGE_luci-app-homebox=y
+CONFIG_PACKAGE_homebox=y
+
+# DNS / 代理生态（与现机一致）
+CONFIG_PACKAGE_luci-app-mosdns=y
+CONFIG_PACKAGE_mosdns=y
+CONFIG_PACKAGE_luci-app-openclash=y
+CONFIG_PACKAGE_luci-compat=y
+CONFIG_PACKAGE_dnsmasq-full=y
+CONFIG_PACKAGE_dnsmasq=n
+CONFIG_PACKAGE_dnsmasq_full_ipset=y
+CONFIG_PACKAGE_dnsmasq_full_nftset=n
+CONFIG_PACKAGE_chinadns-ng=y
+CONFIG_PACKAGE_v2ray-geoip=y
+CONFIG_PACKAGE_v2ray-geosite=y
+CONFIG_PACKAGE_geoview=y
+
+# 文件共享与 USB（现机 samba / wsdd2 / ntfs3 / exfat）
+CONFIG_PACKAGE_samba4-server=y
+CONFIG_PACKAGE_luci-app-samba4=y
+CONFIG_PACKAGE_wsdd2=y
+CONFIG_PACKAGE_kmod-fs-ntfs3=y
+CONFIG_PACKAGE_kmod-fs-exfat=y
+CONFIG_PACKAGE_kmod-fs-f2fs=y
+CONFIG_PACKAGE_kmod-usb-storage=y
+CONFIG_PACKAGE_kmod-usb-storage-uas=y
+CONFIG_PACKAGE_block-mount=y
+CONFIG_PACKAGE_automount=y
+
+# 系统工具（现机已装）
+CONFIG_PACKAGE_bash=y
+CONFIG_PACKAGE_curl=y
+CONFIG_PACKAGE_htop=y
+CONFIG_PACKAGE_btop=y
+CONFIG_PACKAGE_lsblk=y
+CONFIG_PACKAGE_parted=y
+CONFIG_PACKAGE_fdisk=y
+CONFIG_PACKAGE_cfdisk=y
+CONFIG_PACKAGE_unzip=y
+CONFIG_PACKAGE_tar=y
+CONFIG_PACKAGE_arp-scan=y
+CONFIG_PACKAGE_tcping=y
+CONFIG_PACKAGE_ip-full=y
+CONFIG_PACKAGE_ethtool=y
+CONFIG_PACKAGE_iw=y
+CONFIG_PACKAGE_iwinfo=y
+CONFIG_PACKAGE_kmod-tcp-bbr=y
+CONFIG_PACKAGE_kmod-tun=y
+CONFIG_PACKAGE_kmod-wireguard=y
+
+# 注意：现机的 kmod-qca-nss-* / luci-app-turboacc 属于闭源 NSS 架构；
+# 本 Fork 已迁移到 Qualcomm PPE + flowtable，故不再选入 NSS 包。
+
