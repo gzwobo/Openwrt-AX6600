@@ -96,7 +96,7 @@ UPDATE_PACKAGE "netspeedtest" "sirpdboy/netspeedtest" "main" "" "homebox speedte
 #UPDATE_PACKAGE "viking" "ones20250/packages" "main" "" "luci-app-timewol luci-app-wolplus luci-app-wolultra"
 #UPDATE_PACKAGE "vnt" "lmq8267/luci-app-vnt" "main"
 #雅典娜的led屏（现机已装，保持启用）
-UPDATE_PACKAGE "athena-led" "unraveloop/JDC-AX6600-Athena-LED-Controller" "main"
+# 社区源码已内置 athena-led，不再克隆外部预编译包（其 release 资源 404 会导致编译失败）
 
 #更新软件包版本
 UPDATE_VERSION() {
