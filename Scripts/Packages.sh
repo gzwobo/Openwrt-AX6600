@@ -107,6 +107,45 @@ UPDATE_PACKAGE "athena-led" "unraveloop/JDC-AX6600-Athena-LED-Controller" "v2.4.
 rm -rf ./emortal/luci-app-athena-led
 echo "Removed built-in emortal/luci-app-athena-led (i18n conflict source)"
 
+# 根治（第二道）：luci-i18n-athena-led-zh-cn 符号由 Kconfig default/select 强制选中，
+# 用 =n 或 defconfig 后 sed 都会在 make 阶段被重算回 =y（已实证两次），关不掉就让
+# 它真实产出：补一个空的 zh-cn 语言包壳。真正中文翻译已由天气版 luci-app-athena-led
+# 内嵌，此壳只满足 apk add 依赖，内容为空，不影响界面中文。
+mkdir -p ./luci-i18n-athena-led-zh-cn
+cat > ./luci-i18n-athena-led-zh-cn/Makefile <<'I18NEOF'
+include $(TOPDIR)/rules.mk
+
+PKG_NAME:=luci-i18n-athena-led-zh-cn
+PKG_VERSION:=1.0
+PKG_RELEASE:=1
+
+include $(INCLUDE_DIR)/package.mk
+
+define Package/$(PKG_NAME)
+  SECTION:=luci
+  CATEGORY:=LuCI
+  SUBMENU:=3. Applications
+  TITLE:=Chinese translations for luci-app-athena-led (stub)
+  DEPENDS:=+luci-app-athena-led
+  PKGARCH:=all
+endef
+
+define Package/$(PKG_NAME)/description
+Empty zh-cn translation stub for luci-app-athena-led.
+Actual Chinese strings are embedded in the main package.
+endef
+
+define Build/Compile
+endef
+
+define Package/$(PKG_NAME)/install
+	$(INSTALL_DIR) $(1)/usr/lib/lua/luci/i18n
+endef
+
+$(eval $(call BuildPackage,$(PKG_NAME)))
+I18NEOF
+echo "Created stub package luci-i18n-athena-led-zh-cn"
+
 #更新软件包版本
 UPDATE_VERSION() {
 	local PKG_NAME=$1
