@@ -36,7 +36,7 @@
    仓库原有的 `Config/IPQ60XX-WIFI-YES.txt`、`WRT-CORE.yml` 等**不要删**。
 
 3. 修改 `.github/workflows/QCA-ALL.yml` 中的默认值（或直接替换为本包提供的版本）：
-   - `WRT_IP: 192.168.3.254`
+   - `WRT_IP: 192.168.2.1`
    - `WRT_WORD`：改成你自己的 WiFi 密码（当前是占位符 `12345678`）
    - `WRT_NAME: Athena6600`
 

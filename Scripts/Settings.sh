@@ -390,7 +390,7 @@ chmod +x "$DEFAULT_HDP_SCRIPT"
 
 # =========================================================
 # 系统升级与资产保护：预置 keep.d 白名单，防止保留配置升级时静默丢失应用级非 UCI 用户资产
-# 覆盖关键资产：/etc/docker/daemon.json, /etc/adguardhome.yaml, /root/.ssh/
+# 覆盖关键资产：/etc/docker/daemon.json, /root/.ssh/（AdGuard Home 已移除）
 # 架构底线：严禁在 keep.d 中加入 /etc/rc.d/ 系统服务软链接，彻底杜绝保留配置升级引发的 procd 启动队列竞争与状态失控
 # =========================================================
 KEEP_DIR="./package/base-files/files/lib/upgrade/keep.d"
@@ -399,7 +399,6 @@ mkdir -p "$KEEP_DIR"
 CUSTOM_KEEP_FILE="$KEEP_DIR/99-ax6600-custom"
 cat << 'EOF_KEEP' > "$CUSTOM_KEEP_FILE"
 /etc/docker/daemon.json
-/etc/adguardhome.yaml
 /root/.ssh/
 EOF_KEEP
 chmod 644 "$CUSTOM_KEEP_FILE"

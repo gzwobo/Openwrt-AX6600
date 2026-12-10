@@ -62,21 +62,41 @@ UPDATE_PACKAGE() {
 #UPDATE_PACKAGE "momo" "nikkinikki-org/OpenWrt-momo" "main"
 #UPDATE_PACKAGE "nikki" "nikkinikki-org/OpenWrt-nikki" "main"
 if [[ "${WRT_PROFILE^^}" == "PLUS" ]]; then
-	# LuCI 入口随 "pkg" 通配一并提取，依赖包（xray、sing-box、geodata 等）
-	# 由 passwall_packages feed 提供，避免同名包双重定义。
+	# LuCI 入口随 "pkg" 通配一并提取；PassWall 一代/二代已按需求移除，只保留 OpenClash。
 	UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "master" "pkg"
-	#一代 PassWall 已由 PassWall2 取代，fork 者如需可取消注释，并同步启用 Config/GENERAL_AX6600_PLUS.txt 中对应配置段
-	#UPDATE_PACKAGE "passwall" "Openwrt-Passwall/openwrt-passwall" "main" "pkg"
-	UPDATE_PACKAGE "passwall2" "Openwrt-Passwall/openwrt-passwall2" "main" "pkg"
+
+	# -----------------------------------------------------------------
+	# Docker 版本锁定：Engine/CLI 固定到 26.1.0（LuCI 管理端仍用 dockerman）。
+	# 上游 feed 默认已是 29.x；dockerd 的 Build/Prepare 会严格校验
+	# docker/containerd/runc/tini 的版本必须与自身 vendored 版本一致，
+	# 因此这 5 个 Makefile 必须成套取自同一个自洽的历史 commit，
+	# 只改单个 PKG_VERSION 会在编译期报 "Expected PKG_VERSION" 而失败。
+	# 来源：immortalwrt/packages @ 5e6c305e（该提交 docker CLI=26.1.0，
+	# 其父提交 773ca345 刚把 dockerd 升到 26.1.0，整套版本自洽）：
+	#   docker 26.1.0 / dockerd 26.1.0 / containerd 1.7.15 / runc 1.1.12 / tini 0.19.0
+	# -----------------------------------------------------------------
+	DOCKER_PIN_COMMIT="5e6c305e672764c4c530a2222f864980d59c8361"
+	for DOCKER_PKG in docker dockerd containerd runc tini; do
+		DOCKER_MK="../feeds/packages/utils/$DOCKER_PKG/Makefile"
+		if [ -f "$DOCKER_MK" ]; then
+			if curl -fsSL "https://raw.githubusercontent.com/immortalwrt/packages/$DOCKER_PIN_COMMIT/utils/$DOCKER_PKG/Makefile" -o "$DOCKER_MK"; then
+				echo "Pinned $DOCKER_PKG Makefile to 26.1.0 toolchain ($DOCKER_PIN_COMMIT)"
+			else
+				echo "WARNING: failed to pin $DOCKER_PKG, keeping feed default"
+			fi
+		else
+			echo "WARNING: $DOCKER_MK not found, skip pinning $DOCKER_PKG"
+		fi
+	done
+
 	# 分区扩容与网络唤醒：源码仅 PLUS 版拉取，PURE 纯净版不集成
 	UPDATE_PACKAGE "partexp" "sirpdboy/luci-app-partexp" "main"
 	UPDATE_PACKAGE "viking" "ones20250/packages" "main" "" "luci-app-timewol luci-app-wolplus luci-app-wolultra"
 fi
 
-# 自用定制：与现机一致的 DNS / 流量监控 / 行为管理插件
+# 自用定制：DNS / 流量监控 / 磁盘工具（行为管理 oaf/appfilter 已按需求移除）
 UPDATE_PACKAGE "mosdns" "sbwml/luci-app-mosdns" "v5" "" "v2dat"
 UPDATE_PACKAGE "bandix" "timsaya/luci-app-bandix" "main" "pkg"
-UPDATE_PACKAGE "open-app-filter" "destan19/OpenAppFilter" "master" "" "luci-app-appfilter oaf"
 UPDATE_PACKAGE "mini-diskmanager" "4IceG/luci-app-mini-diskmanager" "main" "pkg"
 UPDATE_PACKAGE "netspeedtest" "sirpdboy/netspeedtest" "main" "" "homebox speedtest"
 
@@ -95,8 +115,12 @@ UPDATE_PACKAGE "netspeedtest" "sirpdboy/netspeedtest" "main" "" "homebox speedte
 #局域网唤醒
 #UPDATE_PACKAGE "viking" "ones20250/packages" "main" "" "luci-app-timewol luci-app-wolplus luci-app-wolultra"
 #UPDATE_PACKAGE "vnt" "lmq8267/luci-app-vnt" "main"
-#雅典娜的led屏（现机已装，保持启用）
-# 社区源码已内置 athena-led，不再克隆外部预编译包（其 release 资源 404 会导致编译失败）
+# 雅典娜 LED 点阵屏：换成 unraveloop 的天气增强版（天气/农历/日出日落/MQTT/零负载休眠）。
+# 注意：main 分支 Makefile 已改为 2.5.0，但 2.5.0 的 Release 二进制尚未发布，
+# 直接拉 main 会因下载不到 aarch64 预编译包而编译失败，故锁定 v2.4.0 tag（二进制齐全）。
+# "pkg" 模式会从仓库根目录提取 athena-led 与 luci-app-athena-led 两个子包，
+# 并自动删除 feeds 中同名的内置包，避免双重定义。
+UPDATE_PACKAGE "athena-led" "unraveloop/JDC-AX6600-Athena-LED-Controller" "v2.4.0" "pkg"
 
 #更新软件包版本
 UPDATE_VERSION() {

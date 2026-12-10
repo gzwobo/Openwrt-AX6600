@@ -16,22 +16,20 @@ CONFIG_PACKAGE_kmod-nft-nat=y
 CONFIG_PACKAGE_kmod-nft-offload=y
 CONFIG_PACKAGE_kmod-nft-compat=y
 
-# PassWall2（sing-box/xray 双核心，PassWall 一代的官方继任，选项均与 Makefile 逐一核对过）
-CONFIG_PACKAGE_luci-app-passwall2=y
-# Basic_Core_All 同时引入 xray-core 与 sing-box
-CONFIG_PACKAGE_luci-app-passwall2_Basic_Core_All=y
-CONFIG_PACKAGE_luci-app-passwall2_Iptables_Transparent_Proxy=n
-# Nftables 透明代理自动带上 chinadns-ng
-CONFIG_PACKAGE_luci-app-passwall2_Nftables_Transparent_Proxy=y
-CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_Haproxy=y
-CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_Shadowsocks_Rust_Client=y
-CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_ShadowsocksR_Libev_Client=y
-CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_Simple_Obfs=y
-CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_V2ray_Plugin=y
-# 分流地理数据库与解析工具（PW2 不自动引入，显式声明保证按域名/地区分流可用）
-CONFIG_PACKAGE_v2ray-geoip=y
-CONFIG_PACKAGE_v2ray-geosite=y
-CONFIG_PACKAGE_geoview=y
+# ===================================================================
+# 代理插件：PassWall 一代 / 二代均已按需求移除，只保留 OpenClash。
+# 原 PassWall2 配置段整体注释，便于日后回溯；v2ray/geoview 由 OpenClash
+# 的通用配置（GENERAL_AX6600.txt DNS / 代理生态段）继续提供，不在此重复。
+# ===================================================================
+#CONFIG_PACKAGE_luci-app-passwall2=y
+#CONFIG_PACKAGE_luci-app-passwall2_Basic_Core_All=y
+#CONFIG_PACKAGE_luci-app-passwall2_Iptables_Transparent_Proxy=n
+#CONFIG_PACKAGE_luci-app-passwall2_Nftables_Transparent_Proxy=y
+#CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_Haproxy=y
+#CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_Shadowsocks_Rust_Client=y
+#CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_ShadowsocksR_Libev_Client=y
+#CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_Simple_Obfs=y
+#CONFIG_PACKAGE_luci-app-passwall2_INCLUDE_V2ray_Plugin=y
 
 # PassWall 一代（已由 PassWall2 取代，fork 者如需可取消注释，
 # 并同步取消 Scripts/Packages.sh 中对应的克隆行）
@@ -61,9 +59,9 @@ CONFIG_PACKAGE_dnsmasq=n
 CONFIG_PACKAGE_dnsmasq_full_nftset=y
 CONFIG_PACKAGE_dnsmasq_full_ipset=n
 
-# AdGuard Home
-CONFIG_PACKAGE_luci-app-adguardhome=y
-CONFIG_PACKAGE_adguardhome=y
+# AdGuard Home（已按需求移除；其 3000 端口与 DNS 转发不再占用）
+#CONFIG_PACKAGE_luci-app-adguardhome=y
+#CONFIG_PACKAGE_adguardhome=y
 
 # 实用工具（对应源码由 Packages.sh 在 PLUS 版克隆）
 CONFIG_PACKAGE_luci-app-partexp=y
@@ -94,17 +92,12 @@ CONFIG_PACKAGE_p910nd=y
 CONFIG_PACKAGE_luci-app-p910nd=y
 
 # ===================================================================
-# 自用定制补充：PLUS 版沿用社区主流插件组合
-# 现机使用 PassWall 一代 + OpenClash；社区 PLUS 默认 PassWall2 + OpenClash。
-# 两者机制相同，运行时二选一即可，配置可按 docs/插件对照表.md 迁移。
+# 自用定制补充：PLUS 版只保留 OpenClash 作为代理插件
+# PassWall 一代/二代、AdGuard Home 均已移除（详见上方对应注释段）。
 # ===================================================================
 CONFIG_PACKAGE_luci-theme-argon=y
 CONFIG_PACKAGE_luci-theme-bootstrap=n
-CONFIG_PACKAGE_luci-app-passwall2=y
-CONFIG_PACKAGE_luci-app-passwall2_Basic_Core_All=y
 CONFIG_PACKAGE_luci-app-openclash=y
-CONFIG_PACKAGE_luci-app-adguardhome=y
-CONFIG_PACKAGE_adguardhome=y
 CONFIG_PACKAGE_luci-app-ddns=y
 CONFIG_PACKAGE_ddns-scripts-services=y
 CONFIG_PACKAGE_luci-app-upnp=y

@@ -37,7 +37,7 @@ jobs:
       WRT_SSID: kam
       # 占位密码：刷机后请立即修改
       WRT_WORD: 12345678
-      WRT_IP: 192.168.3.254
+      WRT_IP: 192.168.2.1
       WRT_PW: 无
       WRT_REPO: https://github.com/${{matrix.SOURCE}}.git
       WRT_BRANCH: ${{matrix.BRANCH}}
