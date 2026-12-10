@@ -100,6 +100,12 @@ UPDATE_PACKAGE "netspeedtest" "sirpdboy/netspeedtest" "main" "" "homebox speedte
 # "pkg" 模式会从仓库根目录提取 athena-led 与 luci-app-athena-led 两个子包，
 # 并自动删除 feeds 中同名的内置包，避免双重定义。
 UPDATE_PACKAGE "athena-led" "unraveloop/JDC-AX6600-Athena-LED-Controller" "v2.4.0" "pkg"
+# 根治：删除 upstream 内置的旧版 athena-led（package/emortal/luci-app-athena-led）。
+# 该旧包 include luci.mk 且带 po/zh_Hans，会自动派生 luci-i18n-athena-led-zh-cn
+# 符号并默认选中，但从不产出对应 ipk，导致镜像打包阶段 apk add 报
+# "no such package" 编译失败。天气版（内嵌 .lmo 翻译）是唯一来源，中文不受影响。
+rm -rf ./emortal/luci-app-athena-led
+echo "Removed built-in emortal/luci-app-athena-led (i18n conflict source)"
 
 #更新软件包版本
 UPDATE_VERSION() {
