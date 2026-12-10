@@ -245,6 +245,13 @@ jobs:
           cp .config .config.seed
 
           make defconfig -j$(nproc)
+
+          # 天气版 athena-led 的 po/zh_Hans 目录会被 LuCI 自动派生出
+          # luci-i18n-athena-led-zh-cn，但该 ipk 实际并不产出，镜像打包阶段
+          # apk add 会因 "no such package" 失败。这里在 defconfig 之后强制关闭它
+          # （中文翻译已内嵌在 luci-app-athena-led 包里，界面中文不受影响）。
+          sed -i 's/^CONFIG_PACKAGE_luci-i18n-athena-led-zh-cn=y/# CONFIG_PACKAGE_luci-i18n-athena-led-zh-cn is not set/' .config
+
           make clean -j$(nproc)
 
           echo "=== 正在执行 .config 配置断言校验 ==="

@@ -148,6 +148,11 @@ CONFIG_PACKAGE_usbutils=y
 # 雅典娜 LED 点阵屏驱动及插件（天气版：核心包 + LuCI 界面包）
 CONFIG_PACKAGE_athena-led=y
 CONFIG_PACKAGE_luci-app-athena-led=y
+# 天气版 athena-led 已把中文翻译 .lmo 内嵌进 luci-app-athena-led 包；
+# 但它自带的 po/zh_Hans 目录会被 LuCI 自动派生出 luci-i18n-athena-led-zh-cn
+# 这个包，而实际并未产出对应 ipk，导致镜像打包阶段 apk add 报 "no such package"
+# 编译失败。这里显式关闭这个多余的派生语言包（不影响内嵌的中文界面）。
+CONFIG_PACKAGE_luci-i18n-athena-led-zh-cn=n
 
 # 建议开启自动挂载，方便识别 eMMC 分区
 CONFIG_PACKAGE_block-mount=y
