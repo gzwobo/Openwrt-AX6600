@@ -65,29 +65,8 @@ if [[ "${WRT_PROFILE^^}" == "PLUS" ]]; then
 	# LuCI 入口随 "pkg" 通配一并提取；PassWall 一代/二代已按需求移除，只保留 OpenClash。
 	UPDATE_PACKAGE "openclash" "vernesong/OpenClash" "master" "pkg"
 
-	# -----------------------------------------------------------------
-	# Docker 版本锁定：Engine/CLI 固定到 26.1.0（LuCI 管理端仍用 dockerman）。
-	# 上游 feed 默认已是 29.x；dockerd 的 Build/Prepare 会严格校验
-	# docker/containerd/runc/tini 的版本必须与自身 vendored 版本一致，
-	# 因此这 5 个 Makefile 必须成套取自同一个自洽的历史 commit，
-	# 只改单个 PKG_VERSION 会在编译期报 "Expected PKG_VERSION" 而失败。
-	# 来源：immortalwrt/packages @ 5e6c305e（该提交 docker CLI=26.1.0，
-	# 其父提交 773ca345 刚把 dockerd 升到 26.1.0，整套版本自洽）：
-	#   docker 26.1.0 / dockerd 26.1.0 / containerd 1.7.15 / runc 1.1.12 / tini 0.19.0
-	# -----------------------------------------------------------------
-	DOCKER_PIN_COMMIT="5e6c305e672764c4c530a2222f864980d59c8361"
-	for DOCKER_PKG in docker dockerd containerd runc tini; do
-		DOCKER_MK="../feeds/packages/utils/$DOCKER_PKG/Makefile"
-		if [ -f "$DOCKER_MK" ]; then
-			if curl -fsSL "https://raw.githubusercontent.com/immortalwrt/packages/$DOCKER_PIN_COMMIT/utils/$DOCKER_PKG/Makefile" -o "$DOCKER_MK"; then
-				echo "Pinned $DOCKER_PKG Makefile to 26.1.0 toolchain ($DOCKER_PIN_COMMIT)"
-			else
-				echo "WARNING: failed to pin $DOCKER_PKG, keeping feed default"
-			fi
-		else
-			echo "WARNING: $DOCKER_MK not found, skip pinning $DOCKER_PKG"
-		fi
-	done
+	# Docker：不做版本锁定，Engine/CLI 与 LuCI 管理端（dockerman）均跟随
+	# immortalwrt/packages 与 luci feed 的默认值（当前为 29.x 生态）。
 
 	# 分区扩容与网络唤醒：源码仅 PLUS 版拉取，PURE 纯净版不集成
 	UPDATE_PACKAGE "partexp" "sirpdboy/luci-app-partexp" "main"

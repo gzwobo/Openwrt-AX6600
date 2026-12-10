@@ -110,7 +110,7 @@ jobs:
           esac
           echo "WRT_PROFILE=$WRT_PROFILE_UPPER" >> $GITHUB_ENV
           if [[ "$WRT_PROFILE_UPPER" == "PLUS" ]]; then
-            echo "WRT_PROFILE_DESC=Plus 版，预装 OpenClash（唯一代理插件）、Docker 26.1.0/Dockerman、DDNS、ttyd、UPnP 及分区扩容、网络唤醒等实用插件，刷完即用；PassWall 一代/二代、AdGuard Home、行为管理 oaf/appfilter 已移除；点阵屏为带天气的 athena-led 增强版" >> $GITHUB_ENV
+            echo "WRT_PROFILE_DESC=Plus 版，预装 OpenClash（唯一代理插件）、Docker（跟随上游 feed 最新版 29.x）/Dockerman、DDNS、ttyd、UPnP 及分区扩容、网络唤醒等实用插件，刷完即用；PassWall 一代/二代、AdGuard Home、行为管理 oaf/appfilter 已移除；点阵屏为带天气的 athena-led 增强版" >> $GITHUB_ENV
           else
             echo "WRT_PROFILE_DESC=纯净版，轻量稳定，仅含基础网络与常用管理插件，扩展插件按需自行安装" >> $GITHUB_ENV
           fi
