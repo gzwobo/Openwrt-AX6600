@@ -16,6 +16,8 @@ CONFIG_PACKAGE_luci-app-fullconenat-sonic=y
 CONFIG_PACKAGE_https-dns-proxy=n
 CONFIG_PACKAGE_luci-app-https-dns-proxy=n
 CONFIG_PACKAGE_ca-bundle=y
+# UCI Lua 绑定：经典 Dockerman / iStore 等 Lua 页面依赖 uci.so，随源码版本一致编译
+CONFIG_PACKAGE_libuci-lua=y
 
 CONFIG_PACKAGE_kmod-nf-ipt=n
 CONFIG_PACKAGE_iptables=n

@@ -45,3 +45,4 @@ jobs:
       WRT_PACKAGE: ${{inputs.PACKAGE}}
       WRT_PROFILE: ${{matrix.PROFILE}}
       WRT_TEST: ${{inputs.TEST}}
+      WRT_COMMIT: ${{inputs.COMMIT}}

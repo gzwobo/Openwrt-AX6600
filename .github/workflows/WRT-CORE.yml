@@ -65,6 +65,7 @@ env:
   WRT_PROFILE: ${{inputs.WRT_PROFILE}}
   WRT_PKG_INFO: 无（纯净版不集成外部插件）
   WRT_TEST: ${{inputs.WRT_TEST}}
+  WRT_COMMIT: ${{inputs.WRT_COMMIT}}
 
 jobs:
   core:
@@ -126,7 +127,18 @@ jobs:
         run: |
           git clone --depth=1 --single-branch --branch $WRT_BRANCH $WRT_REPO ./wrt/
 
-          cd ./wrt/ && echo "WRT_HASH=$(git log -1 --pretty=format:'%h')" >> $GITHUB_ENV
+          cd ./wrt/
+          # 可选：锁定源码提交（用于按既有基版复现构建）
+          if [ -n "$WRT_COMMIT" ]; then
+            if git fetch --depth=1 origin "$WRT_COMMIT" 2>/dev/null; then
+              git checkout -q FETCH_HEAD
+            else
+              git fetch --depth=500 origin "$WRT_BRANCH" || git fetch origin "$WRT_BRANCH"
+              git checkout -q "$WRT_COMMIT"
+            fi
+            echo "Pinned source commit: $(git rev-parse HEAD)"
+          fi
+          echo "WRT_HASH=$(git log -1 --pretty=format:'%h')" >> $GITHUB_ENV
 
           # GitHub Action 移除国内下载源
           PROJECT_MIRRORS_FILE="./scripts/projectsmirrors.json"
