@@ -263,8 +263,8 @@ jobs:
 
           make defconfig -j$(nproc)
           echo "=== DEBUG tar kconfig ==="
-          grep -n "PACKAGE_tar" tmp/.config-package.in 2>/dev/null | head -5 || true
-          grep -n "PACKAGE_tar" .config 2>/dev/null | head -5 || true
+          n=$(grep -n '^[[:space:]]*menuconfig PACKAGE_tar$' tmp/.config-package.in | cut -d: -f1 | head -1); echo "symbol line: $n"; [ -n "$n" ] && sed -n "$((n-8)),$((n+25))p" tmp/.config-package.in || true
+          echo "--- .config PACKAGE_tar ---"; grep -n 'PACKAGE_tar' .config || true
 
           # 天气版 athena-led 的 po/zh_Hans 目录会被 LuCI 自动派生出
           # luci-i18n-athena-led-zh-cn，但该 ipk 实际并不产出，镜像打包阶段
