@@ -473,18 +473,7 @@ if [ -f "$CONF_FILE" ]; then
 	fi
 fi
 
-# ===================================================================
-# 自用定制：把无线优化的 uci-defaults 注入源码
-# 本脚本在 $GITHUB_WORKSPACE/wrt/ 目录下执行
-# ===================================================================
-if [ -n "$GITHUB_WORKSPACE" ] && [ -d "$GITHUB_WORKSPACE/files/etc/uci-defaults" ]; then
-	mkdir -p ./package/base-files/files/etc/uci-defaults
-	cp -f "$GITHUB_WORKSPACE/files/etc/uci-defaults/"* ./package/base-files/files/etc/uci-defaults/ 2>/dev/null || true
-	if [ -f ./package/base-files/files/etc/uci-defaults/99-athena-wifi ]; then
-		chmod 755 ./package/base-files/files/etc/uci-defaults/99-athena-wifi
-		echo "Athena custom uci-defaults injected."
-	fi
-fi
+# 注：旧的 files/ 包内 99-athena-wifi 会在保留配置升级时强制覆写 WiFi 密码为占位符，已移除；无线默认配置统一交由上方 99-default-wifi 生成。
 
 # ===================================================================
 # 自用定制：注入离线根文件系统 overlay（按现机软件与设置打包）
@@ -495,16 +484,15 @@ fi
 if [ -n "$GITHUB_WORKSPACE" ] && [ -d "$GITHUB_WORKSPACE/overlay" ]; then
 	cp -a "$GITHUB_WORKSPACE/overlay/." ./package/base-files/files/
 	# 恢复可执行位（防止归档或挂载丢失权限）
+	# 注：tar/xz/bzip2/mount-utils/script-utils/coreutils-stty 与其依赖库由 Config 中的包提供，不随 overlay 打包
 	for f in \
-		bin/is-opkg bin/tar bin/stty bin/bzip2 \
+		bin/is-opkg \
 		etc/init.d/dockerman etc/init.d/istore etc/init.d/istoreenhance \
 		etc/init.d/linkease-app-entry etc/init.d/tasks \
 		etc/uci-defaults/95-athena-overlay-setup \
-		usr/bin/ks-cli usr/bin/script usr/bin/scriptreplay \
-		usr/bin/findmnt usr/bin/mount usr/bin/umount usr/bin/mountpoint \
-		usr/bin/bzip2 usr/bin/xz usr/bin/unxz \
+		usr/bin/ks-cli \
 		usr/sbin/iStoreEnhance usr/sbin/linkease-app-entry \
-		usr/libexec/taskd usr/libexec/tar-gnu usr/libexec/stty-coreutils usr/libexec/xz-lzmautils \
+		usr/libexec/taskd \
 		usr/libexec/istore/backup usr/libexec/istore/docker usr/libexec/istore/overlay-backup \
 		usr/libexec/istore/ipv4-bin/curl usr/libexec/istore/ipv4-bin/wget \
 		usr/libexec/istore/mirror-bin/curl usr/libexec/istore/mirror-bin/wget \
