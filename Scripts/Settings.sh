@@ -451,7 +451,8 @@ fi
 # 智能系统调优：优化内存水位线 (min_free_kbytes)
 # =========================================================
 
-MIN_FREE_VAL=16384
+# 系统最低保留内存：45952 KB ≈ 总内存 919036 KB 的 5%（与现机 /etc/sysctl.conf 一致）
+MIN_FREE_VAL=45952
 CONF_FILE="./package/base-files/files/etc/sysctl.conf"
 
 if [ -f "$CONF_FILE" ]; then
@@ -483,4 +484,47 @@ if [ -n "$GITHUB_WORKSPACE" ] && [ -d "$GITHUB_WORKSPACE/files/etc/uci-defaults"
 		chmod 755 ./package/base-files/files/etc/uci-defaults/99-athena-wifi
 		echo "Athena custom uci-defaults injected."
 	fi
+fi
+
+# ===================================================================
+# 自用定制：注入离线根文件系统 overlay（按现机软件与设置打包）
+# - 经典 Lua 版 Dockerman（v0.5.26 + Docker 29 IPAM / Events 兼容修复）
+# - iStore / iStoreEnhance（含 KSpeed）/ linkease 入口及其运行依赖
+# 注意：以上组件不在 OpenWrt/LuCI 源内，直接以根文件系统文件形式内置
+# ===================================================================
+if [ -n "$GITHUB_WORKSPACE" ] && [ -d "$GITHUB_WORKSPACE/overlay" ]; then
+	cp -a "$GITHUB_WORKSPACE/overlay/." ./package/base-files/files/
+	# 恢复可执行位（防止归档或挂载丢失权限）
+	for f in \
+		bin/is-opkg bin/tar bin/stty bin/bzip2 \
+		etc/init.d/dockerman etc/init.d/istore etc/init.d/istoreenhance \
+		etc/init.d/linkease-app-entry etc/init.d/tasks \
+		etc/uci-defaults/95-athena-overlay-setup \
+		usr/bin/ks-cli usr/bin/script usr/bin/scriptreplay \
+		usr/bin/findmnt usr/bin/mount usr/bin/umount usr/bin/mountpoint \
+		usr/bin/bzip2 usr/bin/xz usr/bin/unxz \
+		usr/sbin/iStoreEnhance usr/sbin/linkease-app-entry \
+		usr/libexec/taskd usr/libexec/tar-gnu usr/libexec/stty-coreutils usr/libexec/xz-lzmautils \
+		usr/libexec/istore/backup usr/libexec/istore/docker usr/libexec/istore/overlay-backup \
+		usr/libexec/istore/ipv4-bin/curl usr/libexec/istore/ipv4-bin/wget \
+		usr/libexec/istore/mirror-bin/curl usr/libexec/istore/mirror-bin/wget \
+		usr/libexec/istorea/istoreenhance.sh usr/libexec/istoree/istoreenhance.sh; do
+		[ -f "./package/base-files/files/$f" ] && chmod 755 "./package/base-files/files/$f"
+	done
+	# 关键文件完整性断言，缺一即中止构建
+	for f in \
+		usr/lib/lua/luci/controller/dockerman.lua \
+		usr/lib/lua/luci/model/docker.lua \
+		usr/lib/lua/luci/docker.lua \
+		usr/lib/lua/luci/model/cbi/dockerman/networks.lua \
+		etc/init.d/dockerman \
+		usr/lib/lua/luci/controller/store.lua \
+		usr/lib/lua/luci/controller/istoreenhance.lua \
+		usr/sbin/iStoreEnhance usr/bin/ks-cli bin/is-opkg; do
+		if [ ! -f "./package/base-files/files/$f" ]; then
+			echo "::error::overlay 缺少关键文件: $f"
+			exit 1
+		fi
+	done
+	echo "Athena overlay injected: classic Dockerman + iStore/KSpeed stack."
 fi
