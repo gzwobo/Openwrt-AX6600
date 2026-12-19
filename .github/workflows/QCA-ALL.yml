@@ -13,6 +13,11 @@ on:
         default: 'false'
         required: false
         type: boolean
+      COMMIT:
+        description: '锁定源码提交（留空使用 owrt 分支最新；按现机版本填 e947ea564637fc4298be0a72ac718c0d8f97bccc）'
+        default: ''
+        required: false
+        type: string
 
 permissions:
   contents: write
