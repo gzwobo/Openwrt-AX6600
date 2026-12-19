@@ -44,6 +44,11 @@ on:
       WRT_TEST:
         required: false
         type: string
+      WRT_COMMIT:
+        description: 'Optional source commit/tag to pin instead of branch HEAD'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: write
