@@ -262,9 +262,6 @@ jobs:
           cp .config .config.seed
 
           make defconfig -j$(nproc)
-          echo "=== DEBUG tar kconfig ==="
-          n=$(grep -n '^[[:space:]]*menuconfig PACKAGE_tar$' tmp/.config-package.in | cut -d: -f1 | head -1); echo "symbol line: $n"; [ -n "$n" ] && sed -n "$((n-8)),$((n+25))p" tmp/.config-package.in || true
-          echo "--- .config PACKAGE_tar ---"; grep -n 'PACKAGE_tar' .config || true
 
           # 天气版 athena-led 的 po/zh_Hans 目录会被 LuCI 自动派生出
           # luci-i18n-athena-led-zh-cn，但该 ipk 实际并不产出，镜像打包阶段
@@ -313,6 +310,14 @@ jobs:
             echo "::error::断言失败: 目标设备 CONFIG_TARGET_DEVICE_qualcommax_ipq60xx_DEVICE_jdcloud_re-cs-02 未入选！"
             FAIL=1
           fi
+
+          # 4b. iStore / taskd / 经典 Dockerman 运行所需工具包完整入选断言
+          for TOOL_PKG in xz-utils tar bzip2 xz libacl libattr libzstd liblzma mount-utils script-utils coreutils-stty; do
+            if ! grep -q "^CONFIG_PACKAGE_${TOOL_PKG}=y" .config; then
+              echo "::error::断言失败: 必需工具包 ${TOOL_PKG} 未入选（tar 依赖 xz-utils 前置项）！"
+              FAIL=1
+            fi
+          done
 
           # 5. PLUS 核心插件入选断言 (当 WRT_PROFILE 为 PLUS 时)
           if [[ "${WRT_PROFILE_UPPER:-${WRT_PROFILE}}" == "PLUS" ]]; then
